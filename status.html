@@ -228,6 +228,8 @@ main{padding:7px}
 <span><i style="background:#22c55e"></i>水山線</span>
 <span><i style="background:#111"></i>波急実験線</span>
 <span><i style="background:#888"></i>留置線・車庫・製造工場</span>
+<span><i style="background:#38bfe8"></i>臨時</span>
+<span><i style="background:#991b1b"></i>回送</span>
 <span><i style="background:#f97316"></i>特急</span>
 <span><i style="background:#dc2626"></i>急行</span>
 <span><i style="background:#16a34a"></i>準急</span>
@@ -293,7 +295,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const face=p=>{const x=p?.xuid??p?.XUID;return x!=null&&/^\d+$/.test(String(x))?`https://mc-api.io/render/FACE/${encodeURIComponent(String(x))}?size=64`:`https://mc-api.io/render/FACE/${encodeURIComponent(getName(p))}/BEDROCK?size=64`};
 
 const ANGLES={"x+":0,"z+":90,"x-":180,"z-":-90};
-const TYPE_TAGS=["ltd","exp","sexp","local2","local"];
+const TYPE_TAGS=["ltd","exp","sexp","local2","local","ext","out"];
 const DEST={local2:["依丘","草市"],local:["波丘","吉山"],exp:["依丘","吉山"],ltd:["雨山","吉山"],sexp:["雨山","矢野"],"sexp-local":["雨山","矢野"]};
 const MODELS={1532:"波急3500系",2532:"矢野電5000系",3800:"雨急3800系",4722:"雨急4000系",5179:"波急5100系",6971:"水鉄1500系",8152:"川鉄9700系",7661:"波急3100系",8575:"波急2500系"};
 const KTS=/kts:kts(\d{4})_1/i;
@@ -319,6 +321,8 @@ let latest=null,players=[],trains=[],view={x:-5000,y:-5000,w:10000,h:10000},drag
 const ROUTE_HTML=`<path class="route-line route-wave" d="M0 -17 L0 6132"/><path class="route-line route-yano" d="M0 -17 L0 -7323"/><path class="route-line route-depot" d="M0 -7323 L-9 -7550"/><path class="route-line route-kawatei" d="M0 4080 C0 4330 0 4498 124 4498 L2542 4498"/><path class="route-line route-depot" d="M2542 4498 L2680 4492"/><path class="route-line route-rain" d="M0 6132 L0 8761 C0 9483 -122 9348 -122 10070 L-122 14627"/><path class="route-line route-depot" d="M-122 14627 L-124 14941"/><path class="route-line route-depot" d="M0 -17 L13 -404"/><path class="route-line route-experiment" d="M0 4080 L22 4254 L22 4631 Q22 4727 149 4727 L589 4727"/><path class="route-line route-factory" d="M589 4727 L995 4727"/><path class="route-line route-mizuyama" d="M0 4080 L-10 4288 L-10 4662 Q-10 4758 -132 4758 L-388 4758 L-468 4758 Q-606 4758 -606 4594 L-606 4477 L-606 4244 Q-606 4142 -529 4142 L-497 4142 Q-411 4142 -411 4235 L-411 4321"/><path class="route-line route-depot" d="M-411 4321 L-415 4528"/>`;
 
 function trainType(g,z,water){
+if(g.includes("ext"))return{key:"ext",name:"臨時",label:"臨",color:"#38bfe8"};
+if(g.includes("out"))return{key:"out",name:"回送",label:"回",color:"#991b1b"};
 if(g.includes("ltd"))return{key:"ltd",name:"特急 シティ号",label:"特",color:"#f97316"};
 if(g.includes("exp"))return{key:"exp",name:"急行",label:"急",color:"#dc2626"};
 if(g.includes("sexp"))return z<-18||z>6131?{key:"sexp-local",name:"各駅停車",label:"各",color:"#2878c8"}:{key:"sexp",name:"準急",label:"準",color:"#16a34a"};
